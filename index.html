@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Ripline Waitlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ripline: an offline cut list optimizer for Android. Sheets and linear stock, blade kerf, grain direction, PDF export. No account, no ads between parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column like a shop drawing. A cutting-mat green hero holding a real sheet layout, then plain bands for reasons, pricing and the form. */
+:root {
+  --ground: #f1f3ef;
+  --paper: #ffffff;
+  --ink: #18211e;
+  --muted: #56625d;
+  --line: #d5dbd6;
+  --mat: #145c4f;
+  --mat-ink: #e9f3ef;
+  --mat-grid: rgba(233, 243, 239, 0.13);
+  --ply: #e6cd9f;
+  --ply-edge: #b58f52;
+  --ply-ink: #3a2c14;
+  --accent: #0f7b6a;
+  --accent-ink: #ffffff;
+  --focus: #e08a00;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111715; --paper: #18201d; --ink: #e5ece9; --muted: #9aa8a2; --line: #2b3632;
+    --mat: #0d3a32; --mat-ink: #e2efea; --mat-grid: rgba(226, 239, 234, 0.10);
+    --ply: #c9a877; --ply-edge: #8e6c3a; --ply-ink: #2a1f0e;
+    --accent: #35b39c; --accent-ink: #08201b; --focus: #f2a93b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #111715; --paper: #18201d; --ink: #e5ece9; --muted: #9aa8a2; --line: #2b3632;
+  --mat: #0d3a32; --mat-ink: #e2efea; --mat-grid: rgba(226, 239, 234, 0.10);
+  --ply: #c9a877; --ply-edge: #8e6c3a; --ply-ink: #2a1f0e;
+  --accent: #35b39c; --accent-ink: #08201b; --focus: #f2a93b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Hero on a cutting mat */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 3rem;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--mat-ink);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.01em; }
+.brand-mark { width: 26px; height: 26px; }
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; align-items: center; }
+@media (min-width: 860px) { .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 3rem; } }
+.hero-copy { min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.hero h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); font-weight: 800; letter-spacing: -0.01em; }
+.hero .lede { font-size: 1.1rem; max-width: 34em; opacity: 0.92; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--display); font-weight: 700; font-size: 1rem;
+  padding: 0.85rem 1.3rem; border-radius: 6px; border: 0; cursor: pointer; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink);
+}
+.hero .btn { background: var(--mat-ink); color: var(--mat); align-self: flex-start; }
+.hero-note { font-size: 0.9rem; opacity: 0.8; }
+.sheet { min-width: 0; }
+.sheet svg { width: 100%; height: auto; display: block; }
+.sheet-cap { font-family: var(--mono); font-size: 0.78rem; opacity: 0.85; margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+
+/* Sections */
+section { padding-block: 3.5rem; }
+.sec-head { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; max-width: 40em; }
+.sec-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 800; }
+.sec-head p { color: var(--muted); }
+
+.reasons { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 760px) { .reasons { grid-template-columns: repeat(3, 1fr); } }
+.reason { min-width: 0; border-top: 3px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.reason h3 { font-size: 1.2rem; font-weight: 700; }
+.reason p { color: var(--muted); }
+.reason .tag { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+
+.specs { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; }
+@media (min-width: 760px) { .specs { grid-template-columns: 1fr 1fr; } }
+.spec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; min-width: 0; }
+.spec-list li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--line); }
+.spec-list b { font-family: var(--mono); font-weight: 500; font-size: 0.85rem; color: var(--muted); padding-top: 0.15rem; }
+@media (max-width: 420px) { .spec-list li { grid-template-columns: 1fr; gap: 0.1rem; } }
+.bar-figure { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.bar-figure svg { width: 100%; height: auto; display: block; }
+.bar-figure figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+figure { margin: 0; }
+
+/* Pricing */
+.band { background: var(--paper); border-block: 1px solid var(--line); }
+.plans { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 760px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+.plan { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.8rem; background: var(--ground); }
+.plan.pick { border: 2px solid var(--accent); }
+.plan h3 { font-size: 1.1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.badge { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; background: var(--accent); color: var(--accent-ink); padding: 0.15rem 0.5rem; border-radius: 4px; }
+.price { font-family: var(--display); font-weight: 800; font-size: 2.3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--body); font-weight: 400; font-size: 0.95rem; color: var(--muted); }
+.plan ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: 0.3rem; }
+.fine { font-size: 0.88rem; color: var(--muted); margin-top: 1.2rem; }
+
+/* Form */
+.signup { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 860px) { .signup { grid-template-columns: 1fr 1fr; align-items: start; } }
+form { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+label, legend { font-weight: 600; font-size: 0.95rem; }
+input[type="email"] {
+  width: 100%; font: inherit; color: var(--ink); background: var(--ground);
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 0.85rem;
+}
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.choice { display: flex; gap: 0.6rem; align-items: center; font-weight: 400; }
+.choice input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; flex: none; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.error { color: #b3261e; font-size: 0.9rem; }
+:root[data-theme="dark"] .error { color: #ff8a80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .error { color: #ff8a80; } }
+.done { border: 2px solid var(--accent); border-radius: 8px; padding: 1.5rem; background: var(--paper); display: flex; flex-direction: column; gap: 0.5rem; }
+.done h3 { font-size: 1.3rem; }
+
+.faq { display: grid; gap: 1.2rem; }
+.faq h3 { font-family: var(--body); font-size: 1rem; font-weight: 600; }
+.faq p { color: var(--muted); }
+
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  .part { transition: opacity 0.2s; }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="13" y1="1" x2="13" y2="25" stroke="currentColor" stroke-width="2"/>
+        <line x1="13" y1="12" x2="25" y2="12" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Ripline
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Cut list optimizer · Android · launching early 2027</span>
+        <h1>Cut lists that work offline. No account. No ad after every part.</h1>
+        <p class="lede">Type your parts, get the layout for every sheet and every bar, and take a PDF to the saw. Blade kerf and grain direction are built in.</p>
+        <a class="btn" href="#waitlist">Join the waitlist</a>
+        <p class="hero-note">Waitlist members get 30% off Pro at launch.</p>
+      </div>
+      <figure class="sheet">
+        <svg viewBox="-2 -9 248 136" role="img" aria-label="Example layout: eight parts nested on one 2440 by 1220 millimetre sheet with a 3 millimetre kerf.">
+          <rect x="0" y="0" width="244" height="122" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 1.5" opacity="0.8"/>
+          <text x="0" y="-3" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="currentColor" opacity="0.85">2440 × 1220 · 18 mm birch ply</text>
+          <g class="parts">
+            <g class="part"><rect x="0" y="0" width="80" height="60" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="40" y="31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.6" fill="var(--ply-ink)">Side 800×600</text></g>
+            <g class="part"><rect x="80.3" y="0" width="80" height="60" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="120.3" y="31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.6" fill="var(--ply-ink)">Side 800×600</text></g>
+            <g class="part"><rect x="160.6" y="0" width="80" height="60" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="200.6" y="31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.6" fill="var(--ply-ink)">Top 800×600</text></g>
+            <g class="part"><rect x="0" y="60.3" width="56" height="40" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="28" y="81.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="var(--ply-ink)">Shelf 560×400</text></g>
+            <g class="part"><rect x="56.3" y="60.3" width="56" height="40" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="84.3" y="81.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="var(--ply-ink)">Shelf 560×400</text></g>
+            <g class="part"><rect x="112.6" y="60.3" width="56" height="40" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="140.6" y="81.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="var(--ply-ink)">Shelf 560×400</text></g>
+            <g class="part"><rect x="168.9" y="60.3" width="70" height="30" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="203.9" y="76.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="var(--ply-ink)">Rail 700×300</text></g>
+            <g class="part"><rect x="168.9" y="90.6" width="70" height="30" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.5"/><text x="203.9" y="106.8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4.2" fill="var(--ply-ink)">Rail 700×300</text></g>
+          </g>
+          <text x="84" y="113" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="4" fill="currentColor" opacity="0.8">offcut 1686×217</text>
+        </svg>
+        <figcaption class="sheet-cap"><span>8 parts · 1 sheet</span><span>kerf 3 mm</span><span>yield 85%</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Built around what people say goes wrong</h2>
+        <p>I read the reviews of the most popular cut list apps. The same three problems kept coming up.</p>
+      </div>
+      <div class="reasons">
+        <div class="reason">
+          <span class="tag">Your purchase</span>
+          <h3>Pay once through Google Play. It unlocks and stays unlocked.</h3>
+          <p>Pro is tied to your Google Play purchase, not to a separate login. Reinstall or change phones and restore it in one tap.</p>
+        </div>
+        <div class="reason">
+          <span class="tag">Your time</span>
+          <h3>No ad after every part.</h3>
+          <p>The free version has a limit on size, not interruptions. Enter a 20-part list without watching anything.</p>
+        </div>
+        <div class="reason">
+          <span class="tag">Your shop</span>
+          <h3>Works with no signal, and stays fast with long lists.</h3>
+          <p>Everything runs on the phone, so it works in a garage or on a job site. Insert a row anywhere in the list, not just at the end.</p>
+        </div>
+      </div>
+
+      <div class="specs">
+        <ul class="spec-list">
+          <li><b>Stock</b><span>Sheets (plywood, MDF, melamine) and linear stock (boards, bars, tubes, profiles) in the same project</span></li>
+          <li><b>Blade kerf</b><span>Set the thickness of your saw blade once; every layout accounts for it</span></li>
+          <li><b>Grain</b><span>Lock grain direction per part, or let it rotate</span></li>
+          <li><b>Units</b><span>Millimetres, centimetres or inches with fractions</span></li>
+          <li><b>Output</b><span>PDF of every sheet and bar, with a numbered cut list</span></li>
+        </ul>
+        <figure class="bar-figure">
+          <svg viewBox="0 0 300 62" role="img" aria-label="Example: five cuts on one 6000 millimetre aluminium bar, leaving a 1035 millimetre offcut.">
+            <text x="0" y="9" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--muted)">Bar 6000 mm · 40×40 aluminium</text>
+            <rect x="0" y="18" width="60" height="20" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.6"/>
+            <rect x="60.15" y="18" width="60" height="20" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.6"/>
+            <rect x="120.3" y="18" width="45" height="20" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.6"/>
+            <rect x="165.45" y="18" width="45" height="20" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.6"/>
+            <rect x="210.6" y="18" width="37.5" height="20" fill="var(--ply)" stroke="var(--ply-edge)" stroke-width="0.6"/>
+            <rect x="248.25" y="18" width="51.75" height="20" fill="none" stroke="var(--muted)" stroke-width="0.6" stroke-dasharray="2 1.5"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--ply-ink)" text-anchor="middle">
+              <text x="30" y="30.5">1200</text><text x="90.15" y="30.5">1200</text><text x="142.8" y="30.5">900</text><text x="187.95" y="30.5">900</text><text x="229.35" y="30.5">750</text>
+            </g>
+            <text x="274.1" y="30.5" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)" text-anchor="middle">1035</text>
+            <text x="0" y="54" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--muted)">5 cuts · kerf 3 mm · offcut 1035 mm</text>
+          </svg>
+          <figcaption>Linear stock gets its own layout, so frames, rails and tube work fit in the same project as your panels.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Simple pricing, shown before you install</h2>
+        <p>Start free. Upgrade when your projects outgrow it.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Up to 20 parts per plan</li>
+            <li>1 saved project</li>
+            <li>Sheets and bars, kerf, grain</li>
+            <li>No ads between parts</li>
+          </ul>
+        </div>
+        <div class="plan pick">
+          <h3>Pro yearly <span class="badge">Best for regular work</span></h3>
+          <div class="price">$9.99 <small>/ year</small></div>
+          <ul>
+            <li>Unlimited parts and projects</li>
+            <li>PDF export</li>
+            <li>Cancel anytime in Google Play</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>Pro lifetime</h3>
+          <div class="price">$24.99 <small>once</small></div>
+          <ul>
+            <li>Everything in Pro yearly</li>
+            <li>Pay once, keep it</li>
+            <li>Restores on any phone with your Google account</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fine">Pro adds unlimited parts and projects and PDF export. Prices in US dollars. Google Play shows the price in your local currency. Waitlist members get 30% off Pro at launch.</p>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="wrap signup">
+      <div class="sec-head">
+        <h2>Join the waitlist</h2>
+        <p>Leave your email and we'll send one message when Ripline is on Google Play, with your launch discount. Tell us which plan you'd pick so we build the right thing first.</p>
+      </div>
+      <div>
+        <form id="wl-form" novalidate>
+          <div class="field">
+            <label for="wl-email">Email</label>
+            <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <fieldset>
+            <legend>Which plan would you pick at launch?</legend>
+            <label class="choice"><input type="radio" id="wl-plan-yearly" name="plan" value="yearly"> Pro yearly, $9.99/year</label>
+            <label class="choice"><input type="radio" id="wl-plan-lifetime" name="plan" value="lifetime"> Pro lifetime, $24.99 once</label>
+            <label class="choice"><input type="radio" id="wl-plan-free" name="plan" value="free"> Free is enough for me</label>
+          </fieldset>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="wl-website">Website</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="error" id="wl-error" hidden></p>
+          <button class="btn" type="submit" id="wl-submit">Join the waitlist</button>
+          <p class="fine" style="margin:0">We only use your email to tell you about the launch. Unsubscribe with one click.</p>
+        </form>
+        <div class="done" id="wl-done" hidden>
+          <h3>You're on the list.</h3>
+          <p>We'll email you once, when Ripline launches on Google Play, with your 30% discount.</p>
+          <p class="fine" style="margin:0" id="wl-preview" hidden>Preview: this copy of the page doesn't save anything yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions</h2></div>
+      <div class="faq">
+        <div><h3>Does it really work offline?</h3><p>Yes. The optimizer runs on your phone. You don't need a connection or an account to plan, save or export.</p></div>
+        <div><h3>Is there an iPhone version?</h3><p>Android comes first. If enough people on the waitlist ask for iPhone, it's next.</p></div>
+        <div><h3>When does it launch?</h3><p>Early 2027 on Google Play. Waitlist members hear first.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Ripline is an independent app in development.</div>
+</footer>
+
+<script>
+(function () {
+  // Apps Script web app that writes sign-ups to the pipeline spreadsheet.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyQ3zhX7lLtj26j-95kN6dLB0WQcTRFS-wqH9d6SPgoyaar4Kh0Hs4x3Xsa2zRCtSN2tA/exec';
+  var form = document.getElementById('wl-form');
+  var email = document.getElementById('wl-email');
+  var err = document.getElementById('wl-error');
+  var done = document.getElementById('wl-done');
+  var btn = document.getElementById('wl-submit');
+  var src = '';
+  try { src = new URLSearchParams(location.search).get('src') || ''; } catch (x) {}
+  function finish() { form.hidden = true; done.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      err.textContent = 'Enter an email address like you@example.com.';
+      err.hidden = false;
+      email.focus();
+      return;
+    }
+    err.hidden = true;
+    var plan = form.querySelector('input[name="plan"]:checked');
+    if (!ENDPOINT) { document.getElementById('wl-preview').hidden = false; finish(); return; }
+    btn.disabled = true;
+    btn.textContent = 'Joining…';
+    var body = new URLSearchParams({
+      email: v,
+      plan: plan ? plan.value : '',
+      source: src.slice(0, 60),
+      website: document.getElementById('wl-website').value
+    });
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
+      .then(finish)
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = 'Join the waitlist';
+        err.textContent = 'Could not reach the server. Check your connection and try again.';
+        err.hidden = false;
+      });
+  });
+})();
+</script>
+
+</html>
