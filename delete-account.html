@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delete your account · Ripline</title>
+<meta name="description" content="Ask Ltehc Solutions to delete your Ripline account and its cloud backup. We reply within 15 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens as the landing (index.html) and privacy.html. One complete block per language, each with its own form. */
+:root {
+  --ground: #f1f3ef;
+  --paper: #ffffff;
+  --ink: #18211e;
+  --muted: #56625d;
+  --line: #d5dbd6;
+  --mat: #145c4f;
+  --mat-ink: #e9f3ef;
+  --mat-grid: rgba(233, 243, 239, 0.13);
+  --accent: #0f7b6a;
+  --accent-ink: #ffffff;
+  --focus: #a85f00;
+  --error: #b3261e;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111715; --paper: #18201d; --ink: #e5ece9; --muted: #9aa8a2; --line: #2b3632;
+    --mat: #0d3a32; --mat-ink: #e2efea; --mat-grid: rgba(226, 239, 234, 0.10);
+    --accent: #35b39c; --accent-ink: #08201b; --focus: #f2a93b; --error: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #111715; --paper: #18201d; --ink: #e5ece9; --muted: #9aa8a2; --line: #2b3632;
+  --mat: #0d3a32; --mat-ink: #e2efea; --mat-grid: rgba(226, 239, 234, 0.10);
+  --accent: #35b39c; --accent-ink: #08201b; --focus: #f2a93b; --error: #ff8a80;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-wrap: break-word; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.hero {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2rem);
+  padding-bottom: 2.25rem;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--mat-ink);
+}
+.hero a { color: var(--mat-ink); }
+/* Focus ring on the green mat: light amber (3.9:1 on #145c4f). Elsewhere #a85f00 in light (4.4:1 on ground). */
+.hero { --focus: #f2a93b; }
+.hero .lede[lang="pt-BR"] { font-size: 0.98rem; margin-top: 0.6rem; opacity: 0.88; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.brand-mark { width: 26px; height: 26px; }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 1.25rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 800; margin-top: 0.4rem; }
+.hero .lede { font-size: 1.08rem; margin-top: 0.8rem; max-width: 34em; opacity: 0.92; }
+.langs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
+.langs a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+main { padding-block: 2rem 3rem; }
+.version + .version { border-top: 3px solid var(--ink); margin-top: 3rem; padding-top: 2.5rem; }
+.version > h2 { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 800; }
+.block { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.block h3 { font-size: 1.25rem; font-weight: 700; }
+.block ol, .block ul { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.35rem; }
+.quick { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; }
+.path { font-family: var(--mono); font-size: 0.92rem; }
+.effects { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .effects { grid-template-columns: 1fr 1fr; } }
+.effect { min-width: 0; border-top: 3px solid var(--ink); padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.effect h4 { font-family: var(--display); font-size: 1.05rem; font-weight: 700; margin: 0; }
+.effect ul { color: var(--muted); }
+.muted { color: var(--muted); }
+
+form { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+label { font-weight: 600; font-size: 0.95rem; }
+.hint { font-size: 0.88rem; color: var(--muted); }
+input[type="email"], textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--ground);
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 0.85rem; min-height: 48px;
+}
+textarea { min-height: 6.5rem; resize: vertical; }
+input[aria-invalid="true"] { border-color: var(--error); border-width: 2px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+  font-family: var(--display); font-weight: 700; font-size: 1rem;
+  padding: 0.85rem 1.3rem; border-radius: 6px; border: 0; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); align-self: flex-start;
+}
+.btn:disabled { opacity: 0.7; cursor: progress; }
+.error { color: var(--error); font-size: 0.92rem; }
+.fine { font-size: 0.88rem; color: var(--muted); }
+.done { border: 2px solid var(--accent); border-radius: 8px; padding: 1.5rem; background: var(--paper); display: flex; flex-direction: column; gap: 0.5rem; }
+.done h3 { font-size: 1.3rem; }
+.done h3:focus { outline: none; }
+.echo { font-family: var(--mono); font-size: 0.95rem; }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+footer a { display: inline-flex; align-items: center; min-height: 48px; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="13" y1="1" x2="13" y2="25" stroke="currentColor" stroke-width="2"/>
+        <line x1="13" y1="12" x2="25" y2="12" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Ripline
+    </a>
+    <p class="eyebrow">Ripline for Android · by Ltehc Solutions</p>
+    <h1>Delete your Ripline account</h1>
+    <p class="lede">Ask us to delete your Ripline account and its cloud backup. You don't need the app.</p>
+    <p class="lede" lang="pt-BR"><b>Excluir sua conta do Ripline.</b> Peça a exclusão da sua conta do Ripline e do backup na nuvem. Não precisa do app.</p>
+    <nav class="langs" aria-label="Language / Idioma">
+      <a href="#en" hreflang="en">English</a>
+      <a href="#pt" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ============================ ENGLISH ============================ -->
+<article class="version" id="en" lang="en">
+  <h2>English</h2>
+
+  <div class="block quick">
+    <h3>Still have the app? It's faster there.</h3>
+    <p class="path">Settings › Account › Delete account and cloud backup</p>
+    <p>It deletes the account and the backup right away.</p>
+  </div>
+
+  <section class="block" aria-labelledby="en-steps">
+    <h3 id="en-steps">Ask without the app</h3>
+    <ol>
+      <li>Enter the email of the Google account you used to sign in to Ripline.</li>
+      <li>Send the request.</li>
+      <li>We reply to that email to check the request is yours.</li>
+      <li>Confirm by replying from that same Google account's address.</li>
+      <li>We delete the account and the backup, and tell you when it's done.</li>
+    </ol>
+    <p>We reply within 15 days. Once you confirm, we delete within 15 days and let you know. Nothing is deleted until you confirm.</p>
+  </section>
+
+  <section class="block" aria-labelledby="en-what">
+    <h3 id="en-what">What happens</h3>
+    <div class="effects">
+      <div class="effect">
+        <h4>Deleted</h4>
+        <ul>
+          <li>Your Ripline account (Firebase Authentication): email, name, profile photo link and user ID</li>
+          <li>The whole cloud backup of your projects (Cloud Firestore)</li>
+        </ul>
+      </div>
+      <div class="effect">
+        <h4>Stays</h4>
+        <ul>
+          <li>Projects on your phones, and your phone's own Android backup if it's turned on. Both are on your devices or in your Google account, under your control.</li>
+          <li>Pro and your Google Play purchase records. Pro belongs to your Google Play account. Google and we keep the purchase records for accounting.</li>
+          <li>Usage stats, if you turned them on. They're not linked to your account and are deleted after up to 14 months.</li>
+          <li>A record of your request, as long as we need it to show we handled it.</li>
+          <li>Copies in Google's own backup systems, which can take some extra time to clear.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted">Never signed in to Ripline? Then there's no account or cloud backup to delete. Your projects are only on your phone and, if it's turned on, in your phone's own Android backup, which you manage in Android's settings.</p>
+  </section>
+
+  <section class="block" aria-labelledby="en-form-title">
+    <h3 id="en-form-title">Request deletion</h3>
+    <form data-delete-form data-lang="en" novalidate
+      data-msg-invalid="Enter an email address like you@example.com."
+      data-msg-sending="Sending…"
+      data-msg-network="Could not reach the server. Check your connection and try again.">
+      <div class="field">
+        <label for="en-email">Email of your Google account used in Ripline</label>
+        <input id="en-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="en-error">
+      </div>
+      <div class="field">
+        <label for="en-message">Anything we should know? <span class="hint">(optional)</span></label>
+        <textarea id="en-message" name="message" maxlength="1000" rows="4"></textarea>
+      </div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="en-website">Website</label><input id="en-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="error" id="en-error" role="alert" hidden></p>
+      <button class="btn" type="submit">Request deletion</button>
+      <p class="fine">We use this email only to handle your request. See the <a href="privacy.html#en-delete">privacy policy</a>.</p>
+    </form>
+    <div class="done" data-done hidden>
+      <h3 tabindex="-1" data-live>Request received.</h3>
+      <h3 tabindex="-1" data-preview hidden>Preview: not sent</h3>
+      <div data-live>
+        <p>We'll reply to this email within 15 days.</p>
+        <p>Reply from that address to confirm it's you. Once you confirm, we delete within 15 days and let you know.</p>
+      </div>
+      <p data-preview hidden>This copy of the page doesn't send anything yet. To ask now, email <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a> from your Google account's address.</p>
+      <p class="echo" data-echo></p>
+      <p class="fine">No reply in 15 days? Write to <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="en-who">
+    <h3 id="en-who">Who handles it</h3>
+    <p>Ripline is made by Ltehc Solutions (CNPJ 50.413.669/0001-83), Volta Redonda – RJ, Brazil. Questions: <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>.</p>
+  </section>
+</article>
+
+<!-- ============================ PORTUGUÊS ============================ -->
+<article class="version" id="pt" lang="pt-BR">
+  <h2>Português (Brasil)</h2>
+
+  <div class="block quick">
+    <h3>Ainda tem o app? Lá é mais rápido.</h3>
+    <p class="path">Ajustes › Conta › Excluir conta e backup na nuvem</p>
+    <p>Apaga a conta e o backup na hora.</p>
+  </div>
+
+  <section class="block" aria-labelledby="pt-steps">
+    <h3 id="pt-steps">Pedir sem o app</h3>
+    <ol>
+      <li>Digite o e-mail da conta Google que você usou para entrar no Ripline.</li>
+      <li>Envie o pedido.</li>
+      <li>Respondemos nesse e-mail para conferir que o pedido é seu.</li>
+      <li>Confirme respondendo pelo endereço dessa mesma conta Google.</li>
+      <li>Apagamos a conta e o backup e avisamos quando estiver feito.</li>
+    </ol>
+    <p>Respondemos em até 15 dias. Depois que você confirmar, excluímos em até 15 dias e avisamos. Nada é apagado antes da sua confirmação.</p>
+  </section>
+
+  <section class="block" aria-labelledby="pt-what">
+    <h3 id="pt-what">O que acontece</h3>
+    <div class="effects">
+      <div class="effect">
+        <h4>É apagado</h4>
+        <ul>
+          <li>Sua conta do Ripline (Firebase Authentication): e-mail, nome, link da foto de perfil e ID de usuário</li>
+          <li>O backup inteiro dos seus projetos na nuvem (Cloud Firestore)</li>
+        </ul>
+      </div>
+      <div class="effect">
+        <h4>Fica</h4>
+        <ul>
+          <li>Os projetos nos seus celulares e o backup do próprio Android, se estiver ligado. Ficam nos seus aparelhos ou na sua conta Google, sob seu controle.</li>
+          <li>O Pro e os registros de compra do Google Play. O Pro pertence à sua conta do Google Play. O Google e nós guardamos os registros de compra para fins contábeis.</li>
+          <li>As estatísticas de uso, se você as ligou. Não são ligadas à sua conta e são apagadas em até 14 meses.</li>
+          <li>O registro do seu pedido, pelo tempo necessário para mostrar que o atendemos.</li>
+          <li>Cópias nos sistemas de backup do próprio Google, que podem levar mais algum tempo para sumir.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted">Nunca entrou na conta no Ripline? Então não há conta nem backup na nuvem para apagar. Seus projetos estão só no seu celular e, se estiver ligado, no backup do próprio Android, que você controla nas configurações do Android.</p>
+  </section>
+
+  <section class="block" aria-labelledby="pt-form-title">
+    <h3 id="pt-form-title">Pedir a exclusão</h3>
+    <form data-delete-form data-lang="pt" novalidate
+      data-msg-invalid="Digite um e-mail como voce@exemplo.com."
+      data-msg-sending="Enviando…"
+      data-msg-network="Não foi possível falar com o servidor. Confira a conexão e tente de novo.">
+      <div class="field">
+        <label for="pt-email">E-mail da conta Google usada no Ripline</label>
+        <input id="pt-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required aria-describedby="pt-error">
+      </div>
+      <div class="field">
+        <label for="pt-message">Quer contar algo? <span class="hint">(opcional)</span></label>
+        <textarea id="pt-message" name="message" maxlength="1000" rows="4"></textarea>
+      </div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="pt-website">Site</label><input id="pt-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <p class="error" id="pt-error" role="alert" hidden></p>
+      <button class="btn" type="submit">Pedir exclusão</button>
+      <p class="fine">Usamos este e-mail só para atender o pedido. Veja a <a href="privacy.html#pt-delete">política de privacidade</a>.</p>
+    </form>
+    <div class="done" data-done hidden>
+      <h3 tabindex="-1" data-live>Pedido recebido.</h3>
+      <h3 tabindex="-1" data-preview hidden>Pré-visualização: não enviado</h3>
+      <div data-live>
+        <p>Vamos responder neste e-mail em até 15 dias.</p>
+        <p>Responda desse endereço para confirmar que é você. Depois da confirmação, excluímos em até 15 dias e avisamos.</p>
+      </div>
+      <p data-preview hidden>Esta cópia da página ainda não envia nada. Para pedir agora, escreva para <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a> pelo endereço da sua conta Google.</p>
+      <p class="echo" data-echo></p>
+      <p class="fine">Não teve resposta em 15 dias? Escreva para <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="pt-who">
+    <h3 id="pt-who">Quem cuida do pedido</h3>
+    <p>O Ripline é feito pela Ltehc Solutions (CNPJ 50.413.669/0001-83), Volta Redonda – RJ, Brasil. Dúvidas: <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>.</p>
+  </section>
+</article>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><a href="index.html">Ripline</a> · <a href="privacy.html">Privacy policy</a> · Ltehc Solutions</div>
+</footer>
+
+<script>
+(function () {
+  // Apps Script web app for deletion requests (the deletion Apps Script). SEPARATE from the waitlist endpoint.
+  // Replace DELETE_ENDPOINT with the deployment URL (https://script.google.com/macros/s/.../exec).
+  // While it is still the placeholder, the page runs in preview mode and sends nothing.
+  var ENDPOINT = 'DELETE_ENDPOINT';
+  var live = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(ENDPOINT);
+  // Same rule as the server (the deletion Apps Script): no leading = + - @, at most 254 characters.
+  var EMAIL = /^[^\s@=+\-@][^\s@]*@[^\s@]+\.[^\s@]+$/;
+  function validEmail(v) { return v.length <= 254 && EMAIL.test(v.toLowerCase()); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-delete-form]'), function (form) {
+    var lang = form.getAttribute('data-lang');
+    var email = form.querySelector('input[name="email"]');
+    var message = form.querySelector('textarea[name="message"]');
+    var website = form.querySelector('input[name="website"]');
+    var err = form.querySelector('.error');
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn.textContent;
+    var done = form.parentNode.querySelector('[data-done]');
+
+    function showError(text) {
+      err.textContent = text;
+      err.hidden = false;
+    }
+    function finish(v, preview) {
+      done.querySelector('[data-echo]').textContent = v;
+      Array.prototype.forEach.call(done.querySelectorAll('[data-live]'), function (n) { n.hidden = preview; });
+      Array.prototype.forEach.call(done.querySelectorAll('[data-preview]'), function (n) { n.hidden = !preview; });
+      form.hidden = true;
+      done.hidden = false;
+      done.querySelector(preview ? 'h3[data-preview]' : 'h3[data-live]').focus();
+    }
+    email.addEventListener('input', function () {
+      if (email.getAttribute('aria-invalid') === 'true' && validEmail(email.value.trim())) {
+        email.removeAttribute('aria-invalid');
+        err.hidden = true;
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = email.value.trim();
+      if (!validEmail(v)) {
+        email.setAttribute('aria-invalid', 'true');
+        showError(form.getAttribute('data-msg-invalid'));
+        email.focus();
+        return;
+      }
+      email.removeAttribute('aria-invalid');
+      err.hidden = true;
+      if (!live) { finish(v, true); return; }
+      btn.disabled = true;
+      btn.textContent = form.getAttribute('data-msg-sending');
+      var body = new URLSearchParams({
+        email: v,
+        message: message.value.trim().slice(0, 1000),
+        lang: lang,
+        website: website.value
+      });
+      fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () { finish(v, false); })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = label;
+          showError(form.getAttribute('data-msg-network'));
+        });
+    });
+  });
+})();
+</script>
+
+</html>

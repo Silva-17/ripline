@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy · Ripline</title>
+<meta name="description" content="Ripline privacy policy. Works offline, no account needed. What leaves your phone, and only when you choose it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens as the landing (index.html): cutting-mat green header, plain reading column below. */
+:root {
+  --ground: #f1f3ef;
+  --paper: #ffffff;
+  --ink: #18211e;
+  --muted: #56625d;
+  --line: #d5dbd6;
+  --mat: #145c4f;
+  --mat-ink: #e9f3ef;
+  --mat-grid: rgba(233, 243, 239, 0.13);
+  --accent: #0f7b6a;
+  --accent-ink: #ffffff;
+  --focus: #a85f00;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111715; --paper: #18201d; --ink: #e5ece9; --muted: #9aa8a2; --line: #2b3632;
+    --mat: #0d3a32; --mat-ink: #e2efea; --mat-grid: rgba(226, 239, 234, 0.10);
+    --accent: #35b39c; --accent-ink: #08201b; --focus: #f2a93b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #111715; --paper: #18201d; --ink: #e5ece9; --muted: #9aa8a2; --line: #2b3632;
+  --mat: #0d3a32; --mat-ink: #e2efea; --mat-grid: rgba(226, 239, 234, 0.10);
+  --accent: #35b39c; --accent-ink: #08201b; --focus: #f2a93b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-wrap: break-word; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.hero {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2rem);
+  padding-bottom: 2.25rem;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--mat-ink);
+}
+.hero a { color: var(--mat-ink); }
+/* Focus ring on the green mat: light amber (3.9:1 on #145c4f). Elsewhere #a85f00 in light (4.4:1 on ground). */
+.hero { --focus: #f2a93b; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.brand-mark { width: 26px; height: 26px; }
+.eyebrow { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-top: 1.25rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 800; margin-top: 0.4rem; }
+.hero .lede { font-size: 1.08rem; margin-top: 0.8rem; max-width: 34em; opacity: 0.92; }
+.meta { font-family: var(--mono); font-size: 0.85rem; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.langs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.5rem; }
+.langs a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+main { padding-block: 2rem 3rem; }
+.policy + .policy { border-top: 3px solid var(--ink); margin-top: 3rem; padding-top: 2.5rem; }
+.policy > h2.lang-title { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 800; }
+.summary { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.4rem; margin-top: 1.5rem; }
+.summary h3 { font-size: 1.1rem; font-weight: 700; }
+.summary ul { margin: 0.6rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.part { margin-top: 2.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.part h3 { font-size: 1.3rem; font-weight: 700; }
+.part h4 { font-family: var(--body); font-size: 1rem; font-weight: 600; margin: 0.5rem 0 0; }
+.part ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+.muted { color: var(--muted); }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+.facts { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.facts dt { font-family: var(--mono); font-weight: 500; font-size: 0.85rem; color: var(--muted); padding-top: 0.15rem; }
+.facts dd { margin: 0; min-width: 0; }
+@media (max-width: 520px) { .facts > div { grid-template-columns: 1fr; gap: 0.1rem; } }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+footer a { display: inline-flex; align-items: center; min-height: 48px; }
+.hero .lede[lang="pt-BR"] { font-size: 0.98rem; margin-top: 0.6rem; opacity: 0.88; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="13" y1="1" x2="13" y2="25" stroke="currentColor" stroke-width="2"/>
+        <line x1="13" y1="12" x2="25" y2="12" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      Ripline
+    </a>
+    <p class="eyebrow">Ripline for Android</p>
+    <h1>Privacy policy</h1>
+    <p class="lede">Ripline works offline and doesn't need an account. This page says what leaves your phone, and that it only happens when you choose it.</p>
+    <p class="lede" lang="pt-BR"><b>Política de privacidade.</b> O Ripline funciona offline e não precisa de conta. Esta página diz o que sai do seu celular, e que isso só acontece quando você escolhe.</p>
+    <p class="meta">Effective date: 27 November 2026 · Vigência: 27 de novembro de 2026</p>
+    <nav class="langs" aria-label="Language / Idioma">
+      <a href="#en" hreflang="en">English</a>
+      <a href="#pt" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ============================ ENGLISH ============================ -->
+<article class="policy" id="en" lang="en">
+  <h2 class="lang-title">English</h2>
+
+  <div class="summary">
+    <h3>In short</h3>
+    <ul>
+      <li>Without an account, your projects stay on your phone. Ripline sends nothing to us.</li>
+      <li>Signing in with Google is optional. It's for backing up your projects.</li>
+      <li>Usage stats are off until you turn them on.</li>
+      <li>Google Play handles payments. We never see your card.</li>
+      <li>Email us to see, fix or delete your data. We reply within 15 days.</li>
+    </ul>
+  </div>
+
+  <section class="part" aria-labelledby="en-who">
+    <h3 id="en-who">1. Who we are</h3>
+    <p>Ripline is made by Ltehc Solutions. We decide how the data on this page is used, so we are the controller under Brazil's data protection law (LGPD) and the EU's GDPR.</p>
+    <dl class="facts">
+      <div><dt>Company</dt><dd>Ltehc Solutions</dd></div>
+      <div><dt>CNPJ</dt><dd class="mono">50.413.669/0001-83</dd></div>
+      <div><dt>Address</dt><dd>Rua C, nº 11, Três Poços, Volta Redonda – RJ, 27325-520, Brazil</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a></dd></div>
+    </dl>
+    <p>We don't have a data protection officer (in Brazil, <i>encarregado</i>). Small companies are exempt under ANPD Resolution CD/ANPD nº 2/2022. Send any request about your data to the email above.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-offline">
+    <h3 id="en-offline">2. Using Ripline without an account</h3>
+    <p>Planning, saving, optimizing and exporting PDFs all happen on your phone. Your projects, parts, measurements and materials are stored only there. We don't receive them.</p>
+    <p>Without an account and with usage stats off, the only network traffic Ripline causes is Google Play buying or restoring Pro. PDFs you export go wherever you send them; we don't see them.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-android">
+    <h3 id="en-android">3. Your phone's own backup</h3>
+    <p>If backup is turned on in your phone's settings, Android can include app data, such as Ripline's projects, in your phone's backup to your Google account. That backup is run by Google under your phone's settings. It is separate from a Ripline account and we can't access it. You can turn it off in Android's settings (usually Settings › Google › Backup; the path varies by phone).</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-account">
+    <h3 id="en-account">4. Optional account: backup and sync</h3>
+    <p>If you tap “Sign in with Google” (in Settings, or on the backup card shown after your first plan), Ripline uses Firebase Authentication, a Google service, to create your Ripline account. Nothing in the app requires it.</p>
+    <h4>What the account keeps</h4>
+    <ul>
+      <li>Your Google account email, name and profile photo link</li>
+      <li>A user ID created by Firebase</li>
+      <li>When the account was created and last signed in</li>
+    </ul>
+    <h4>What the backup keeps</h4>
+    <p>Your projects are copied to Cloud Firestore, Google's database, so they come back on another phone. For each project: its name, unit, materials (names and sizes), parts (labels, sizes, quantities, grain and edge banding), which cuts you marked as done, and when it last changed. No payment details and no app settings.</p>
+    <h4>Why</h4>
+    <p>First, to back up your projects and keep them the same on your phones. Second, we may look at the projects in the backup, inside our own Firebase project, to understand how Ripline is used and to improve it (for example, typical sheet sizes or how many parts a project has). We do this on the basis of our legitimate interest (LGPD art. 10; GDPR art. 6(1)(f)). You can object at any time by emailing <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>, and we'll stop using your projects for this. We don't sell this data and we don't use it for ads.</p>
+    <h4>How long, and how to delete it</h4>
+    <ul>
+      <li>When you delete a project, its content is removed from the cloud at the next sync. Only its ID and the date it was deleted stay, so your other phones remove it too.</li>
+      <li>Signing out stops the backup. The projects on your phone stay, and the backup stays in the cloud until you delete the account.</li>
+      <li>In the app: Settings › Account › Delete account and cloud backup. It deletes the account and the whole backup right away. Projects on your phone stay.</li>
+      <li>Without the app: use the <a href="delete-account.html">account deletion page</a>. We reply within 15 days. Once you confirm, we delete within 15 days and let you know. See section 12.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="en-stats">
+    <h3 id="en-stats">5. Usage stats (optional, off by default)</h3>
+    <p>You can turn on “Share anonymous usage stats” in Settings › Privacy, or with the optional line on the backup card. Both are off until you turn them on, and both are the same switch. While it's off, nothing is collected or sent.</p>
+    <p>While it's on, Ripline sends a fixed list of events to Google Analytics for Firebase. Each one says what happened and a simple detail or two:</p>
+    <ul>
+      <li>opened the example project</li>
+      <li>added a first material: whether it's a sheet or a bar, and whether it came from the list or you typed it</li>
+      <li>added a part: whether it was new, duplicated or inserted below another</li>
+      <li>got a first plan: roughly how long it took (under 1 minute, 1 to 2 minutes, over 2 minutes)</li>
+      <li>opened a plan: whether it has sheets, bars or both</li>
+      <li>marked a cut as done</li>
+      <li>exported a PDF: the paper size (A4 or Letter)</li>
+      <li>opened a project from the list, or created one</li>
+      <li>reached a Free limit or opened the Pro options: what led there (too many parts, a second project, a PDF, or you opened them yourself)</li>
+      <li>bought Pro: which kind of Pro option you chose</li>
+      <li>tried to restore a purchase: whether it was restored, nothing was found, or there was no connection</li>
+      <li>answered the backup card: signed in or “Not now”</li>
+      <li>signed in: from the backup card or from Settings</li>
+      <li>changed the unit (inches, millimetres, centimetres) or the app language (English or Portuguese)</li>
+    </ul>
+    <p>Stats also carry four labels: Free or Pro, unit, app language, and whether you're signed in. The Analytics SDK records a few things on its own: first open, sessions and time in the app, app and Android updates, and Google Play purchases (product and price). It also uses your app version, your phone's language, the Android version and a random ID for this installation. Google works out your country and region from your IP address; we've turned off city-level location and detailed device data such as the phone model.</p>
+    <p><b>Never sent:</b> part labels, project or material names, measurements, your email, your name, your account ID or the advertising ID. Usage stats are not linked to your Ripline account, so we can't find one person's stats.</p>
+    <p>Turn it off at any time in Settings › Privacy. Collection stops right away and the random installation ID on your phone is deleted. Stats already sent are kept for 14 months and then deleted; reports that only count totals may be kept longer.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-play">
+    <h3 id="en-play">6. Purchases through Google Play</h3>
+    <p>Pro is a subscription or purchase through Google Play, and it's restored through Google Play too, under Google's own privacy policy. We never receive your card or payment details. Google gives us order records (such as order number, product, date and price) for refunds and accounting. Restoring Pro reads your purchases from Google Play on the phone and needs no Ripline account.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-web">
+    <h3 id="en-web">7. This website</h3>
+    <ul>
+      <li><b>Waitlist:</b> your email, the plan you'd pick and the source code (<code>src</code>) of the link you came from, if it has one. Saved in a Google Sheet and used only to tell you about the launch. Kept until the launch email or until you leave the list, whichever comes first. Unsubscribe from the email or write to us.</li>
+      <li><b>Account deletion form:</b> your email, your optional message and the date. Saved in a separate Google Sheet with restricted access, and a notice goes to our contact email. We keep the record only as long as we need to show we handled your request.</li>
+      <li>Both forms are run by Google Apps Script. These pages load fonts from Google Fonts, so your browser contacts Google's servers. Netlify, which hosts these pages, receives your IP address and keeps standard access logs. These pages use no cookies of their own and no ad trackers; Netlify may use technical cookies.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="en-share">
+    <h3 id="en-share">8. Who else handles your data</h3>
+    <h4>Processing on our behalf</h4>
+    <p>Google handles this data for us, only for the purposes on this page, under its Firebase data processing terms:</p>
+    <dl class="facts">
+      <div><dt>Firebase</dt><dd>Firebase Authentication (account), Cloud Firestore (backup) and Google Analytics for Firebase (usage stats).</dd></div>
+    </dl>
+    <h4>Providers under their own terms</h4>
+    <p>These services also receive data when you use them, and handle it under their own terms and privacy policies:</p>
+    <dl class="facts">
+      <div><dt>Google Play</dt><dd>Purchases and restoring Pro.</dd></div>
+      <div><dt>Google Fonts</dt><dd>Fonts for these pages; your browser contacts Google's servers.</dd></div>
+      <div><dt>Google Sheets and Apps Script</dt><dd>The waitlist and deletion forms run on a Google account and save to Google Sheets.</dd></div>
+      <div><dt>Microsoft (Outlook.com)</dt><dd>Our contact email is an Outlook.com (Hotmail) address. It receives deletion request notices and every email you exchange with us.</dd></div>
+      <div><dt>Netlify (web host)</dt><dd>Netlify, which hosts these pages, receives your IP address and access logs when you visit them.</dd></div>
+    </dl>
+    <p>We don't sell your data, there are no ads, and we only share data with authorities if the law requires it.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-intl">
+    <h3 id="en-intl">9. Where your data is stored</h3>
+    <p>We are in Brazil. Google, Microsoft and Netlify may store and process data on servers outside your country, including in the United States. This is an international transfer of data. Google handles Firebase data under its Firebase data processing terms; Google, Microsoft and Netlify transfer data under their own terms. Data that never leaves your phone (everything, if you don't sign in or turn on stats) is not transferred at all.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-keep">
+    <h3 id="en-keep">10. How long we keep it</h3>
+    <dl class="facts">
+      <div><dt>On your phone</dt><dd>Until you delete the project or uninstall the app.</dd></div>
+      <div><dt>Account and backup</dt><dd>Until you delete the account: right away in the app; through the web form, within 15 days of your confirmation.</dd></div>
+      <div><dt>Deleted projects</dt><dd>Content removed from the cloud at the next sync; the ID and deletion date stay until you delete the account.</dd></div>
+      <div><dt>Usage stats</dt><dd>Kept for 14 months, then deleted.</dd></div>
+      <div><dt>Waitlist</dt><dd>Until the launch email or until you leave the list, whichever comes first.</dd></div>
+      <div><dt>Deletion requests</dt><dd>As long as we need to show we handled them.</dd></div>
+      <div><dt>Emails with us</dt><dd>As long as we need them to answer you and show we did.</dd></div>
+    </dl>
+    <p class="muted">After deletion, Google may take some extra time to clear the data from its own backup systems, as described in its terms.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-rights">
+    <h3 id="en-rights">11. Your rights</h3>
+    <p>Under the LGPD (art. 18) you have the right to:</p>
+    <ul>
+      <li>confirmation that we process data about you;</li>
+      <li>access to that data;</li>
+      <li>correction of incomplete, wrong or outdated data;</li>
+      <li>anonymization, blocking or deletion of data that is unnecessary, excessive or processed against the law;</li>
+      <li>portability of your data to another service;</li>
+      <li>deletion of data processed with your consent;</li>
+      <li>information about who we share your data with;</li>
+      <li>information about the option of not giving consent, and what happens if you don't (for usage stats: nothing changes, the app works the same);</li>
+      <li>withdrawal of consent at any time;</li>
+      <li>objection to processing based on legitimate interest, such as the analysis of backed-up projects.</li>
+    </ul>
+    <p>Under the GDPR you also have the rights of access, rectification, erasure, restriction, portability and objection, and to withdraw consent.</p>
+    <p>You can withdraw consent for usage stats at any time with the switch in Settings › Privacy. Many things you can do yourself in the app: sign out, delete the account and backup, turn stats off.</p>
+    <p>For anything else, email <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>. We reply within 15 days. We may ask you to confirm the request comes from you.</p>
+    <p><b>Deletion requests sent through the web:</b> we reply to the email you gave us within 15 days. We only delete after you confirm from that same Google account's address; once you confirm, we delete within 15 days and let you know.</p>
+    <p>You can also complain to Brazil's data protection authority (ANPD, <a href="https://www.gov.br/anpd">gov.br/anpd</a>) or, in the EU or EEA, to the data protection authority where you live.</p>
+    <p><b>Legal basis.</b> Account and backup: to provide the service you asked for. Analysis of backed-up projects: our legitimate interest in improving Ripline (LGPD art. 10; GDPR art. 6(1)(f)), which you can object to. Usage stats: your consent. Waitlist: your consent. Purchases: to provide what you bought. Deletion requests and records: to meet our legal obligations.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-delete">
+    <h3 id="en-delete">12. Deleting your account</h3>
+    <ul>
+      <li><b>In the app:</b> Settings › Account › Delete account and cloud backup.</li>
+      <li><b>Without the app:</b> fill in the form on the <a href="delete-account.html">account deletion page</a> with the email of the Google account you used in Ripline. We reply to that email within 15 days. Once you confirm from that address, we delete within 15 days and let you know.</li>
+    </ul>
+    <p><b>Deleted:</b> your Ripline account (Firebase Authentication) and the whole cloud backup of your projects.</p>
+    <p><b>Kept:</b> projects on your phones (they're yours, on your device); Pro, which belongs to your Google Play account; and usage stats, which are not linked to your account.</p>
+  </section>
+
+  <section class="part" aria-labelledby="en-changes">
+    <h3 id="en-changes">13. Changes to this policy</h3>
+    <p>If this policy changes, we'll update the effective date at the top of this page. If we start using your data for a purpose that's meaningfully different from the ones here, we'll tell you first, by email if we have yours or in the app.</p>
+  </section>
+</article>
+
+<!-- ============================ PORTUGUÊS ============================ -->
+<article class="policy" id="pt" lang="pt-BR">
+  <h2 class="lang-title">Português (Brasil)</h2>
+
+  <div class="summary">
+    <h3>Em resumo</h3>
+    <ul>
+      <li>Sem conta, seus projetos ficam no seu celular. O Ripline não envia nada para nós.</li>
+      <li>Entrar com o Google é opcional. Serve para fazer backup dos seus projetos.</li>
+      <li>As estatísticas de uso ficam desligadas até você ligar.</li>
+      <li>O Google Play cuida do pagamento. Nunca vemos seu cartão.</li>
+      <li>Escreva para nós para ver, corrigir ou apagar seus dados. Respondemos em até 15 dias.</li>
+    </ul>
+  </div>
+
+  <section class="part" aria-labelledby="pt-who">
+    <h3 id="pt-who">1. Quem somos</h3>
+    <p>O Ripline é feito pela Ltehc Solutions. Nós decidimos como os dados desta página são usados, então somos a controladora pela Lei Geral de Proteção de Dados (LGPD) e pelo GDPR da União Europeia.</p>
+    <dl class="facts">
+      <div><dt>Empresa</dt><dd>Ltehc Solutions</dd></div>
+      <div><dt>CNPJ</dt><dd class="mono">50.413.669/0001-83</dd></div>
+      <div><dt>Endereço</dt><dd>Rua C, nº 11, Três Poços, Volta Redonda – RJ, CEP 27325-520, Brasil</dd></div>
+      <div><dt>Contato</dt><dd><a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a></dd></div>
+    </dl>
+    <p>Não temos encarregado de dados: agentes de pequeno porte são dispensados pela Resolução CD/ANPD nº 2/2022. Mande qualquer pedido sobre seus dados para o e-mail acima.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-offline">
+    <h3 id="pt-offline">2. Usar o Ripline sem conta</h3>
+    <p>Planejar, salvar, otimizar e exportar PDF acontecem no seu celular. Seus projetos, peças, medidas e materiais ficam só nele. Nós não recebemos nada disso.</p>
+    <p>Sem conta e com as estatísticas desligadas, o único tráfego de rede do Ripline é o do Google Play ao comprar ou restaurar o Pro. Os PDFs exportados vão para onde você mandar; nós não os vemos.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-android">
+    <h3 id="pt-android">3. O backup do próprio celular</h3>
+    <p>Se o backup estiver ligado nas configurações do celular, o Android pode incluir dados de apps, como os projetos do Ripline, no backup do aparelho na sua conta Google. Esse backup é feito pelo Google conforme as configurações do celular, é separado da conta do Ripline e nós não temos acesso a ele. Dá para desligar nas configurações do Android (em geral Configurações › Google › Backup; o caminho muda de um celular para outro).</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-account">
+    <h3 id="pt-account">4. Conta opcional: backup e sincronização</h3>
+    <p>Se você tocar em “Entrar com Google” (em Ajustes ou no cartão de backup que aparece depois do primeiro plano), o Ripline usa o Firebase Authentication, um serviço do Google, para criar sua conta do Ripline. Nada no app exige isso.</p>
+    <h4>O que a conta guarda</h4>
+    <ul>
+      <li>E-mail, nome e link da foto de perfil da sua conta Google</li>
+      <li>Um ID de usuário criado pelo Firebase</li>
+      <li>Quando a conta foi criada e quando você entrou pela última vez</li>
+    </ul>
+    <h4>O que o backup guarda</h4>
+    <p>Seus projetos são copiados para o Cloud Firestore, o banco de dados do Google, para voltarem em outro celular. De cada projeto: nome, unidade, materiais (nomes e medidas), peças (rótulos, medidas, quantidades, veio e fita de borda), quais cortes você marcou como feitos e quando ele mudou pela última vez. Sem dados de pagamento e sem os ajustes do app.</p>
+    <h4>Para quê</h4>
+    <p>Primeiro, para fazer o backup dos seus projetos e mantê-los iguais nos seus celulares. Segundo, podemos analisar os projetos do backup, dentro do nosso próprio projeto no Firebase, para entender como o Ripline é usado e melhorá-lo (por exemplo, medidas de chapa comuns ou quantas peças um projeto costuma ter). Fazemos isso com base no nosso legítimo interesse (LGPD art. 10; GDPR art. 6(1)(f)). Você pode se opor a qualquer momento escrevendo para <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>, e deixamos de usar seus projetos para isso. Não vendemos esses dados nem os usamos para anúncios.</p>
+    <h4>Por quanto tempo, e como apagar</h4>
+    <ul>
+      <li>Quando você apaga um projeto, o conteúdo dele sai da nuvem na próxima sincronização. Ficam só o ID e a data da exclusão, para que seus outros celulares também o removam.</li>
+      <li>Ao sair da conta, o backup para. Os projetos no celular ficam, e o backup fica na nuvem até você excluir a conta.</li>
+      <li>No app: Ajustes › Conta › Excluir conta e backup na nuvem. Apaga a conta e o backup inteiro na hora. Os projetos no celular ficam.</li>
+      <li>Sem o app: use a <a href="delete-account.html#pt">página de exclusão de conta</a>. Respondemos em até 15 dias. Depois que você confirmar, excluímos em até 15 dias e avisamos. Veja a seção 12.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="pt-stats">
+    <h3 id="pt-stats">5. Estatísticas de uso (opcionais, desligadas por padrão)</h3>
+    <p>Você pode ligar “Compartilhar estatísticas de uso anônimas” em Ajustes › Privacidade ou na linha opcional do cartão de backup. Os dois começam desligados e são o mesmo interruptor. Desligado, nada é coletado nem enviado.</p>
+    <p>Ligado, o Ripline envia ao Google Analytics para Firebase uma lista fechada de eventos. Cada um diz o que aconteceu e um ou dois detalhes simples:</p>
+    <ul>
+      <li>abriu o projeto de exemplo</li>
+      <li>adicionou o primeiro material: se é chapa ou barra, e se veio da lista ou foi digitado por você</li>
+      <li>adicionou uma peça: se foi nova, duplicada ou inserida abaixo de outra</li>
+      <li>teve o primeiro plano: quanto tempo levou, aproximado (menos de 1 minuto, de 1 a 2 minutos, mais de 2 minutos)</li>
+      <li>abriu um plano: se tem chapas, barras ou os dois</li>
+      <li>marcou um corte como feito</li>
+      <li>exportou um PDF: o tamanho do papel (A4 ou Carta)</li>
+      <li>abriu um projeto pela lista, ou criou um</li>
+      <li>chegou a um limite do Free ou abriu as opções do Pro: o que levou até lá (peças demais, um segundo projeto, um PDF, ou você abriu por conta própria)</li>
+      <li>comprou o Pro: que tipo de opção do Pro você escolheu</li>
+      <li>tentou restaurar uma compra: se restaurou, se não achou nada, ou se estava sem conexão</li>
+      <li>respondeu ao cartão de backup: entrou ou tocou em “Agora não”</li>
+      <li>entrou na conta: pelo cartão de backup ou por Ajustes</li>
+      <li>trocou a unidade (polegadas, milímetros, centímetros) ou o idioma do app (inglês ou português)</li>
+    </ul>
+    <p>As estatísticas também levam quatro marcações: Free ou Pro, unidade, idioma do app e se você entrou na conta. O SDK do Analytics registra algumas coisas sozinho: primeira abertura, sessões e tempo no app, atualizações do app e do Android e compras no Google Play (produto e preço). Ele também usa a versão do app, o idioma do celular, a versão do Android e um ID aleatório desta instalação. O Google deduz seu país e sua região pelo endereço IP; desligamos a localização por cidade e os dados detalhados do aparelho, como o modelo do celular.</p>
+    <p><b>Nunca enviamos:</b> rótulos de peças, nomes de projetos ou de materiais, medidas, seu e-mail, seu nome, o ID da sua conta nem o ID de publicidade. As estatísticas não são ligadas à sua conta do Ripline, então não conseguimos achar as estatísticas de uma pessoa.</p>
+    <p>Desligue quando quiser em Ajustes › Privacidade. A coleta para na hora e o ID aleatório da instalação é apagado do celular. O que já foi enviado fica guardado por 14 meses e depois é apagado; relatórios só com totais podem ficar mais tempo.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-play">
+    <h3 id="pt-play">6. Compras pelo Google Play</h3>
+    <p>O Pro é uma assinatura ou compra pelo Google Play e também é restaurado por ele, sob a política de privacidade do próprio Google. Nunca recebemos dados do seu cartão ou do pagamento. O Google nos passa registros do pedido (como número do pedido, produto, data e preço) para reembolsos e contabilidade. Restaurar o Pro lê suas compras do Google Play no celular e não precisa de conta do Ripline.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-web">
+    <h3 id="pt-web">7. Este site</h3>
+    <ul>
+      <li><b>Lista de espera:</b> seu e-mail, o plano que você escolheria e o código de origem (<code>src</code>) do link por onde você chegou, se houver. Fica numa planilha do Google e só é usado para avisar do lançamento. Guardado até o e-mail de lançamento ou até você sair da lista, o que vier primeiro. Cancele pelo próprio e-mail ou escreva para nós.</li>
+      <li><b>Formulário de exclusão de conta:</b> seu e-mail, sua mensagem opcional e a data. Fica numa planilha do Google separada, com acesso restrito, e um aviso vai para o nosso e-mail de contato. Guardamos o registro só pelo tempo necessário para mostrar que atendemos o pedido.</li>
+      <li>Os dois formulários rodam no Google Apps Script. Estas páginas carregam fontes do Google Fonts, então seu navegador se conecta aos servidores do Google. A Netlify, que hospeda estas páginas, recebe seu endereço IP e guarda registros de acesso comuns. Estas páginas não usam cookies próprios nem rastreadores de anúncio; a Netlify pode usar cookies técnicos.</li>
+    </ul>
+  </section>
+
+  <section class="part" aria-labelledby="pt-share">
+    <h3 id="pt-share">8. Quem mais trata seus dados</h3>
+    <h4>Tratamento em nosso nome</h4>
+    <p>O Google trata estes dados para nós (como operador), só para as finalidades desta página, pelos termos de tratamento de dados do Firebase:</p>
+    <dl class="facts">
+      <div><dt>Firebase</dt><dd>Firebase Authentication (conta), Cloud Firestore (backup) e Google Analytics para Firebase (estatísticas).</dd></div>
+    </dl>
+    <h4>Fornecedores com termos próprios</h4>
+    <p>Estes serviços também recebem dados quando você os usa, e os tratam pelos próprios termos e políticas de privacidade:</p>
+    <dl class="facts">
+      <div><dt>Google Play</dt><dd>Compras e restauração do Pro.</dd></div>
+      <div><dt>Google Fonts</dt><dd>Fontes destas páginas; seu navegador se conecta aos servidores do Google.</dd></div>
+      <div><dt>Planilhas Google e Apps Script</dt><dd>Os formulários da lista de espera e de exclusão rodam numa conta Google e gravam em planilhas do Google.</dd></div>
+      <div><dt>Microsoft (Outlook.com)</dt><dd>Nosso e-mail de contato é um endereço Outlook.com (Hotmail). Ele recebe os avisos de pedidos de exclusão e todos os e-mails que você troca conosco.</dd></div>
+      <div><dt>Netlify (hospedagem)</dt><dd>A Netlify, que hospeda estas páginas, recebe seu endereço IP e os registros de acesso quando você as visita.</dd></div>
+    </dl>
+    <p>Não vendemos seus dados, não há anúncios e só compartilhamos dados com autoridades se a lei exigir.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-intl">
+    <h3 id="pt-intl">9. Onde seus dados ficam</h3>
+    <p>Estamos no Brasil. Google, Microsoft e a Netlify podem guardar e tratar dados em servidores fora do seu país, inclusive nos Estados Unidos. Isso é uma transferência internacional de dados. O Google trata os dados do Firebase pelos termos de tratamento de dados do Firebase; Google, Microsoft e a Netlify transferem dados pelos próprios termos. O que nunca sai do celular (tudo, se você não entrar na conta nem ligar as estatísticas) não é transferido.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-keep">
+    <h3 id="pt-keep">10. Por quanto tempo guardamos</h3>
+    <dl class="facts">
+      <div><dt>No seu celular</dt><dd>Até você apagar o projeto ou desinstalar o app.</dd></div>
+      <div><dt>Conta e backup</dt><dd>Até você excluir a conta: na hora pelo app; pelo formulário da web, em até 15 dias depois da sua confirmação.</dd></div>
+      <div><dt>Projetos apagados</dt><dd>O conteúdo sai da nuvem na próxima sincronização; o ID e a data da exclusão ficam até você excluir a conta.</dd></div>
+      <div><dt>Estatísticas</dt><dd>Guardadas por 14 meses, depois apagadas.</dd></div>
+      <div><dt>Lista de espera</dt><dd>Até o e-mail de lançamento ou até você sair da lista, o que vier primeiro.</dd></div>
+      <div><dt>Pedidos de exclusão</dt><dd>Pelo tempo necessário para mostrar que foram atendidos.</dd></div>
+      <div><dt>E-mails conosco</dt><dd>Pelo tempo necessário para responder e mostrar que respondemos.</dd></div>
+    </dl>
+    <p class="muted">Depois da exclusão, o Google pode levar mais algum tempo para limpar os dados dos próprios sistemas de backup, como descrito nos termos dele.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-rights">
+    <h3 id="pt-rights">11. Seus direitos</h3>
+    <p>Pela LGPD (art. 18), você tem direito a:</p>
+    <ul>
+      <li>confirmação de que tratamos dados seus;</li>
+      <li>acesso aos dados;</li>
+      <li>correção de dados incompletos, errados ou desatualizados;</li>
+      <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei;</li>
+      <li>portabilidade dos dados para outro serviço;</li>
+      <li>eliminação dos dados tratados com o seu consentimento;</li>
+      <li>informação sobre com quem compartilhamos seus dados;</li>
+      <li>informação sobre a possibilidade de não dar consentimento e o que acontece se não der (nas estatísticas: nada muda, o app funciona igual);</li>
+      <li>revogação do consentimento a qualquer momento;</li>
+      <li>oposição ao tratamento feito com base no legítimo interesse, como a análise dos projetos do backup.</li>
+    </ul>
+    <p>Pelo GDPR, você também tem os direitos de acesso, retificação, apagamento, limitação, portabilidade e oposição, e de retirar o consentimento.</p>
+    <p>Você pode retirar o consentimento das estatísticas a qualquer hora pelo interruptor em Ajustes › Privacidade. Muita coisa você faz sozinho no app: sair da conta, excluir a conta e o backup, desligar as estatísticas.</p>
+    <p>Para o resto, escreva para <a href="mailto:lucas.silva.bm@hotmail.com">lucas.silva.bm@hotmail.com</a>. Respondemos em até 15 dias. Podemos pedir que você confirme que o pedido é seu.</p>
+    <p><b>Pedidos de exclusão pela web:</b> respondemos ao e-mail informado em até 15 dias. Só apagamos depois que você confirmar pelo endereço da própria conta Google; depois da confirmação, excluímos em até 15 dias e avisamos.</p>
+    <p>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD, <a href="https://www.gov.br/anpd">gov.br/anpd</a>) ou, na União Europeia ou no EEE, à autoridade de proteção de dados de onde você mora.</p>
+    <p><b>Base legal.</b> Conta e backup: prestar o serviço que você pediu. Análise dos projetos do backup: nosso legítimo interesse em melhorar o Ripline (LGPD art. 10; GDPR art. 6(1)(f)), ao qual você pode se opor. Estatísticas: seu consentimento. Lista de espera: seu consentimento. Compras: entregar o que você comprou. Pedidos de exclusão e seus registros: cumprir nossas obrigações legais.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-delete">
+    <h3 id="pt-delete">12. Excluir sua conta</h3>
+    <ul>
+      <li><b>No app:</b> Ajustes › Conta › Excluir conta e backup na nuvem.</li>
+      <li><b>Sem o app:</b> preencha o formulário da <a href="delete-account.html#pt">página de exclusão de conta</a> com o e-mail da conta Google que você usou no Ripline. Respondemos nesse e-mail em até 15 dias. Depois que você confirmar por esse endereço, excluímos em até 15 dias e avisamos.</li>
+    </ul>
+    <p><b>É apagado:</b> sua conta do Ripline (Firebase Authentication) e o backup inteiro dos seus projetos na nuvem.</p>
+    <p><b>Fica:</b> os projetos nos seus celulares (são seus, no seu aparelho); o Pro, que pertence à sua conta do Google Play; e as estatísticas de uso, que não são ligadas à sua conta.</p>
+  </section>
+
+  <section class="part" aria-labelledby="pt-changes">
+    <h3 id="pt-changes">13. Mudanças nesta política</h3>
+    <p>Se esta política mudar, atualizamos a data de vigência no topo desta página. Se passarmos a usar seus dados para uma finalidade bem diferente das descritas aqui, avisamos antes, por e-mail se tivermos o seu ou no app.</p>
+  </section>
+</article>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap"><a href="index.html">Ripline</a> · <a href="delete-account.html">Delete your account</a> · Ltehc Solutions</div>
+</footer>
+
+</html>

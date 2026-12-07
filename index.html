@@ -5,7 +5,7 @@
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Ripline Waitlist</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ripline: an offline cut list optimizer for Android. Sheets and linear stock, blade kerf, grain direction, PDF export. No account, no ads between parts.">
+<meta name="description" content="Ripline: an offline cut list optimizer for Android. Sheets and linear stock, blade kerf, grain direction, PDF export. No account needed, no ads between parts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -25,7 +25,7 @@
   --ply-ink: #3a2c14;
   --accent: #0f7b6a;
   --accent-ink: #ffffff;
-  --focus: #e08a00;
+  --focus: #a85f00;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -77,10 +77,11 @@ a { color: var(--accent); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-family: var(--display); font-weight: 700; font-size: 1rem;
-  padding: 0.85rem 1.3rem; border-radius: 6px; border: 0; cursor: pointer; text-decoration: none;
+  padding: 0.85rem 1.3rem; border-radius: 6px; border: 0; cursor: pointer; text-decoration: none; min-height: 48px;
   background: var(--accent); color: var(--accent-ink);
 }
 .hero .btn { background: var(--mat-ink); color: var(--mat); align-self: flex-start; }
+.hero { --focus: #f2a93b; }
 .hero-note { font-size: 0.9rem; opacity: 0.8; }
 .sheet { min-width: 0; }
 .sheet svg { width: 100%; height: auto; display: block; }
@@ -133,7 +134,7 @@ input[type="email"] {
   border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 0.85rem;
 }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-.choice { display: flex; gap: 0.6rem; align-items: center; font-weight: 400; }
+.choice { display: flex; gap: 0.6rem; align-items: center; font-weight: 400; min-height: 48px; margin-block: -0.25rem; }
 .choice input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; flex: none; }
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
 .error { color: #b3261e; font-size: 0.9rem; }
@@ -147,6 +148,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
 .faq p { color: var(--muted); }
 
 footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); }
+footer a { display: inline-flex; align-items: center; min-height: 48px; }
 @media (prefers-reduced-motion: no-preference) {
   .part { transition: opacity 0.2s; }
 }
@@ -165,7 +167,7 @@ footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; bord
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Cut list optimizer · Android · launching early 2027</span>
-        <h1>Cut lists that work offline. No account. No ad after every part.</h1>
+        <h1>Cut lists that work offline. No account needed. No ad after every part.</h1>
         <p class="lede">Type your parts, get the layout for every sheet and every bar, and take a PDF to the saw. Blade kerf and grain direction are built in.</p>
         <a class="btn" href="#waitlist">Join the waitlist</a>
         <p class="hero-note">Waitlist members get 30% off Pro at launch.</p>
@@ -323,6 +325,7 @@ footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; bord
       <div class="sec-head"><h2>Questions</h2></div>
       <div class="faq">
         <div><h3>Does it really work offline?</h3><p>Yes. The optimizer runs on your phone. You don't need a connection or an account to plan, save or export.</p></div>
+        <div><h3>Do I need an account?</h3><p>No. Account optional, for backup. Planning, saving and exporting never ask you to sign in. If you want a copy in the cloud, sign in with Google to back up your projects and open them on another phone. Backed-up projects may be analyzed to improve the app; see the <a href="privacy.html">privacy policy</a>.</p></div>
         <div><h3>Is there an iPhone version?</h3><p>Android comes first. If enough people on the waitlist ask for iPhone, it's next.</p></div>
         <div><h3>When does it launch?</h3><p>Early 2027 on Google Play. Waitlist members hear first.</p></div>
       </div>
@@ -331,7 +334,7 @@ footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.88rem; bord
 </main>
 
 <footer>
-  <div class="wrap">Ripline is an independent app in development.</div>
+  <div class="wrap">Ripline is an independent app in development. <a href="privacy.html">Privacy policy</a> · <a href="delete-account.html">Delete your account</a></div>
 </footer>
 
 <script>

@@ -1,0 +1,14 @@
+# Netlify publishes this repository (Silva-17/ripline) on every commit to main: the landing,
+# the privacy policy and the account deletion page. The Apps Script sources live in the private
+# app repository (Silva-17/app-ripline, apps-script/), never here.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
